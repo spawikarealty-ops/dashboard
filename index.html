@@ -1173,23 +1173,9 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
 .fl .side .mid-num { margin-bottom: 2px; }
 .fl .penuh { width: 100%; margin-top: 14px; flex: none; }
 
-/* beranda: kalimat penyemangat, asisten, lalu grafik */
-.fl #semangat {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.3em;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  font: 500 clamp(21px, 2.1vw, 32px)/1.15 var(--display);
-  letter-spacing: -.02em;
-  text-wrap: balance;
-  padding-right: 20px;
-}
-.fl #semangat span { transition: opacity .3s, transform .3s; }
-.fl #semangat.ganti span { opacity: 0; transform: translateY(6px); }
+/* beranda: asisten, lalu grafik */
 .fl .hari .lead { align-items: center; }
-.fl .asis { position: relative; margin-top: 10px; z-index: 5; flex: none; }
+.fl .asis { position: relative; z-index: 5; flex: 1; min-width: 0; }
 .fl .asis form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .fl .asis .act { height: 46px; }
 .fl .lepas {
@@ -1357,10 +1343,8 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
   .fl .deals article .hours { height: 190px; flex: none; }
   .fl .bulan { height: 190px; flex: none; }
   .fl .daftar { max-height: 420px; }
-  .fl #semangat { font-size: 25px; min-height: 58px; padding: 0; }
   .fl .hari .lead { align-items: stretch; margin-top: 14px; }
   .fl #days { height: 220px; }
-  .fl .asis { margin-top: 18px; }
   .fl .hero .top .acts { order: 1; margin: 0; }
   .fl .acts #cari { flex: 1; width: auto; }
   .fl .acts .bulat { flex: none; }
@@ -1397,6 +1381,59 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
 .fl .acts #cari { min-width: 0; }
 @media (max-width: 389px) { .fl .hero .acts .act { padding: 0 14px; } }
 @media (min-width: 1000px) and (max-width: 1240px) { .fl #hKlik { display: none; } }
+
+/* banner sapaan di beranda: warna dan huruf mengikuti tema */
+.fl .sapa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 31%); gap: 32px; padding: 12px 12px 12px 30px; }
+.fl .kata { display: grid; justify-items: start; align-content: center; min-width: 0; padding: 14px 0; }
+.fl .sapa .cmp { margin: 0; }
+.fl .sapa .cmp b { padding: 4px 11px; }
+.fl .sapa h1 { margin-top: 14px; font: 500 clamp(36px, 4vw, 58px)/1.05 var(--display); letter-spacing: -.035em; white-space: normal; }
+.fl .sapa h1 em { font-style: normal; color: var(--blue); }
+.fl[data-theme="dark"] .sapa h1 em { color: var(--sky); }
+.fl .stiker { margin-top: 6px; font: 400 clamp(19px, 1.7vw, 25px)/1.25 var(--display); letter-spacing: -.015em; color: var(--mute); }
+.fl .kabar { margin-top: 16px; max-width: 620px; font-size: 16px; line-height: 1.5; color: var(--mute); overflow-wrap: anywhere; text-wrap: pretty; }
+.fl .kabar b { color: var(--ink); font-weight: 600; }
+.fl .sapa .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.fl .sapa .act { height: 44px; padding: 0 20px; }
+.fl .sapa .halus { background: var(--soft); color: var(--ink); }
+.fl .adegan { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px 22px; border-radius: 12px; background: linear-gradient(var(--lit), var(--tint)); }
+.fl .adegan > svg { display: block; width: min(300px, 100%); height: auto; margin: 0 auto; overflow: visible; }
+.fl .busur { stroke: var(--off); stroke-width: 3; stroke-linecap: round; }
+.fl .busur .on { stroke: var(--blue); }
+.fl .busur .kini { stroke: var(--ink); stroke-width: 5; }
+.fl[data-theme="dark"] .busur .on { stroke: var(--sky); }
+.fl .g1 { stop-color: var(--sky); }
+.fl .g2 { stop-color: var(--blue); }
+.fl #langit { transition: transform 1.2s cubic-bezier(.3, 1, .4, 1); }
+.fl .halo { fill: var(--sky); opacity: .2; animation: sapa-napas 5s ease-in-out infinite alternate; }
+.fl .cangkir { fill: var(--ink); }
+.fl .kuping, .fl .alas, .fl .uap { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.fl .uap { stroke: var(--mute); stroke-width: 3; }
+.fl .uap path { animation: sapa-uap 3.6s ease-in-out infinite; }
+.fl .uap path + path { animation-delay: -1.8s; }
+.fl .sapa[data-w="siang"] .malam, .fl .sapa[data-w="malam"] .siang { display: none; }
+.fl .catatan { margin-top: 16px; }
+.fl .catatan p { color: var(--tintink); font-size: var(--small); font-weight: 600; }
+.fl #semangat { display: flex; width: 100%; min-height: 2.5em; margin-top: 4px; text-align: left; font: 500 20px/1.25 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.fl #semangat::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.fl #semangat:focus-visible { outline: 0; }
+.fl #semangat:focus-visible::after { outline: 2.5px solid var(--blue); outline-offset: 3px; }
+.fl #semangat span { transition: opacity .3s, transform .3s; }
+.fl #semangat.ganti span { opacity: 0; transform: translateY(6px); }
+@keyframes sapa-napas { to { opacity: .34; } }
+@keyframes sapa-uap { 0% { opacity: 0; transform: translateY(5px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .fl .halo, .fl .uap path { animation: none; } .fl #langit { transition: none; } }
+@media (min-width: 1000px) {
+  /* beranda lebih tinggi dari layar, jadi halaman ini digulir */
+  .fl:has(#p-hari:not([hidden])) { height: auto; }
+  .fl #p-hari { grid-template-rows: auto clamp(380px, 52vh, 500px) clamp(280px, 38vh, 360px); }
+}
+@media (max-width: 999px) { .fl .sapa { grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; padding-left: 22px; } }
+@media (max-width: 760px) {
+  .fl .sapa { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 8px; }
+  .fl .kata { padding: 14px 10px 12px; }
+  .fl .adegan > svg { width: min(270px, 100%); }
+}
 </style>
 </head>
 <body>
@@ -1428,10 +1465,34 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
   </main>
 
   <main class="page hari" id="p-hari" data-page="hari" hidden>
+    <section class="card sapa" id="sapa" aria-label="Sapaan hari ini">
+      <div class="kata">
+        <span class="cmp"><b id="tgl"></b></span>
+        <h1><span id="salam"></span> <em>guys!</em></h1>
+        <p class="stiker" id="stiker"></p>
+        <p class="kabar" id="kabarHari"></p>
+        <div class="acts">
+          <button type="button" class="act" id="sTugas">Tugas baru</button>
+          <button type="button" class="act halus" id="sAgenda">Tambah agenda</button>
+        </div>
+      </div>
+      <div class="adegan">
+        <svg viewBox="0 0 400 206" aria-hidden="true">
+          <defs><linearGradient id="gSurya" x1="0" y1="0" x2="0" y2="1"><stop class="g1"/><stop class="g2" offset="1"/></linearGradient></defs>
+          <g class="busur" id="busur"><path d="M38 200h12" transform="rotate(0 200 200)"/><path d="M38 200h12" transform="rotate(3.21 200 200)"/><path d="M38 200h12" transform="rotate(6.43 200 200)"/><path d="M38 200h12" transform="rotate(9.64 200 200)"/><path d="M38 200h12" transform="rotate(12.86 200 200)"/><path d="M38 200h12" transform="rotate(16.07 200 200)"/><path d="M38 200h12" transform="rotate(19.29 200 200)"/><path d="M38 200h12" transform="rotate(22.5 200 200)"/><path d="M38 200h12" transform="rotate(25.71 200 200)"/><path d="M38 200h12" transform="rotate(28.93 200 200)"/><path d="M38 200h12" transform="rotate(32.14 200 200)"/><path d="M38 200h12" transform="rotate(35.36 200 200)"/><path d="M38 200h12" transform="rotate(38.57 200 200)"/><path d="M38 200h12" transform="rotate(41.79 200 200)"/><path d="M38 200h12" transform="rotate(45 200 200)"/><path d="M38 200h12" transform="rotate(48.21 200 200)"/><path d="M38 200h12" transform="rotate(51.43 200 200)"/><path d="M38 200h12" transform="rotate(54.64 200 200)"/><path d="M38 200h12" transform="rotate(57.86 200 200)"/><path d="M38 200h12" transform="rotate(61.07 200 200)"/><path d="M38 200h12" transform="rotate(64.29 200 200)"/><path d="M38 200h12" transform="rotate(67.5 200 200)"/><path d="M38 200h12" transform="rotate(70.71 200 200)"/><path d="M38 200h12" transform="rotate(73.93 200 200)"/><path d="M38 200h12" transform="rotate(77.14 200 200)"/><path d="M38 200h12" transform="rotate(80.36 200 200)"/><path d="M38 200h12" transform="rotate(83.57 200 200)"/><path d="M38 200h12" transform="rotate(86.79 200 200)"/><path d="M38 200h12" transform="rotate(90 200 200)"/><path d="M38 200h12" transform="rotate(93.21 200 200)"/><path d="M38 200h12" transform="rotate(96.43 200 200)"/><path d="M38 200h12" transform="rotate(99.64 200 200)"/><path d="M38 200h12" transform="rotate(102.86 200 200)"/><path d="M38 200h12" transform="rotate(106.07 200 200)"/><path d="M38 200h12" transform="rotate(109.29 200 200)"/><path d="M38 200h12" transform="rotate(112.5 200 200)"/><path d="M38 200h12" transform="rotate(115.71 200 200)"/><path d="M38 200h12" transform="rotate(118.93 200 200)"/><path d="M38 200h12" transform="rotate(122.14 200 200)"/><path d="M38 200h12" transform="rotate(125.36 200 200)"/><path d="M38 200h12" transform="rotate(128.57 200 200)"/><path d="M38 200h12" transform="rotate(131.79 200 200)"/><path d="M38 200h12" transform="rotate(135 200 200)"/><path d="M38 200h12" transform="rotate(138.21 200 200)"/><path d="M38 200h12" transform="rotate(141.43 200 200)"/><path d="M38 200h12" transform="rotate(144.64 200 200)"/><path d="M38 200h12" transform="rotate(147.86 200 200)"/><path d="M38 200h12" transform="rotate(151.07 200 200)"/><path d="M38 200h12" transform="rotate(154.29 200 200)"/><path d="M38 200h12" transform="rotate(157.5 200 200)"/><path d="M38 200h12" transform="rotate(160.71 200 200)"/><path d="M38 200h12" transform="rotate(163.93 200 200)"/><path d="M38 200h12" transform="rotate(167.14 200 200)"/><path d="M38 200h12" transform="rotate(170.36 200 200)"/><path d="M38 200h12" transform="rotate(173.57 200 200)"/><path d="M38 200h12" transform="rotate(176.79 200 200)"/><path d="M38 200h12" transform="rotate(180 200 200)"/></g>
+          <g id="langit"><circle class="siang halo" r="34"/><circle class="siang" r="25" fill="url(#gSurya)"/><path class="malam" d="M8-24A25 25 0 1 0 24 8 20 20 0 0 1 8-24z" fill="url(#gSurya)"/></g>
+          <g class="uap"><path d="M188 140c-7-8 7-13 0-22"/><path d="M204 140c-7-8 7-13 0-22"/></g>
+          <path class="cangkir" d="M168 150h56v20a24 24 0 0 1-24 24h-8a24 24 0 0 1-24-24z"/>
+          <path class="kuping" d="M223 157h5a10 10 0 0 1 0 20h-6"/>
+          <path class="alas" d="M150 201h92"/>
+        </svg>
+        <div class="catatan"><p>Kata semangat hari ini</p><button id="semangat" type="button" title="Klik untuk ganti kalimat" hidden><span></span></button></div>
+      </div>
+    </section>
     <div class="main">
       <section class="card hero" data-v="hero" aria-label="Ringkasan hari ini">
         <div class="top">
-          <div><h1 id="halo"></h1><span class="cmp"><b id="tgl"></b></span></div>
+          <div><h2 id="halo"></h2></div>
           <div class="seg" id="spans" role="group" aria-label="Periode">
             <button type="button" data-m="7">7 hari</button>
             <button type="button" data-m="14" class="on">14 hari</button>
@@ -1439,17 +1500,16 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
           </div>
         </div>
         <div class="lead">
-          <button id="semangat" type="button" title="Klik untuk ganti kalimat" hidden><span></span></button>
+          <div class="asis">
+            <form id="fAs"><input id="kata" autocomplete="off" aria-label="Asisten tim: tulis tugas, agenda, atau jadwal" placeholder="Tulis tugas, agenda, atau jadwal"><button class="act">Tambah</button></form>
+            <div id="contoh" class="lepas"></div>
+            <div id="hasil" class="lepas" hidden aria-live="polite"></div>
+          </div>
           <div class="stats">
             <p><span>Terbuka</span><b id="oBuka"></b></p>
             <p><span>Selesai</span><b id="oBeres"></b></p>
             <p><span>Tepat waktu</span><b id="oTepat"></b></p>
           </div>
-        </div>
-        <div class="asis">
-          <form id="fAs"><input id="kata" autocomplete="off" aria-label="Asisten tim: tulis tugas, agenda, atau jadwal" placeholder="Tulis tugas, agenda, atau jadwal"><button class="act">Tambah</button></form>
-          <div id="contoh" class="lepas"></div>
-          <div id="hasil" class="lepas" hidden aria-live="polite"></div>
         </div>
         <div id="days">
           <canvas id="c-days" role="img" aria-label="Tugas selesai per hari dalam 28 hari terakhir dan deadline 14 hari ke depan"></canvas>
@@ -1645,7 +1705,7 @@ let S=null, kode=ingat.get('kode')||'', tab='hari', minggu=senin(libur(kini())?g
 /* ---- Kalimat penyemangat: diacak, tidak berulang sampai semua terpakai, berganti tiap 15 detik ---- */
 /* {n} diganti nama orang yang masuk */
 const SEMANGAT={
-  umum:['Pelan-pelan juga nggak apa-apa, yang penting jalan terus.','Satu tugas dulu. Yang lain bisa antre.','Kerjaan banyak? Tenang, kita hadapi bareng.','Kalau mentok, tanya. Teman setim nggak gigit kok.','Minum air dulu, {n}. Deadline juga butuh orang yang sehat.','Beresin yang paling bikin malas duluan, sisanya jadi enteng.','Revisi lagi? Berarti makin dekat ke final.','Nggak harus sempurna sekarang. Mulai aja dulu.','Tim kecil, tenaganya jangan diremehkan.','Centang satu tugas hari ini, rasanya enak banget.','Punggung tegak, bahu rileks. Oke, lanjut.','Kerja rapi hari ini, besok kita yang berterima kasih.','Yang susah dibagi, yang lucu juga dibagi.','{n}, kamu lebih jago dari yang kamu kira.','File sudah disimpan? Bagus. Sekarang napas dulu.','Progres kecil tetap progres.','Jangan lupa bilang makasih ke yang sudah bantu.','Kalau capek, rehat. Bukan berhenti.','Kabari lebih awal itu separuh dari beres.','Gas tipis-tipis, yang penting sampai.'],
+  umum:['Pelan-pelan juga nggak apa-apa, yang penting jalan terus.','Satu tugas dulu. Yang lain bisa antre.','Kerjaan banyak? Tenang, kita hadapi bareng.','Kalau mentok, tanya. Teman setim nggak gigit kok.','Minum air dulu, {n}. Deadline juga butuh orang yang sehat.','Beresin yang paling bikin malas duluan, sisanya jadi enteng.','Revisi lagi? Berarti makin dekat ke final.','Nggak harus sempurna sekarang. Mulai aja dulu.','Tim kecil, tenaganya jangan diremehkan.','Centang satu tugas hari ini, rasanya enak banget.','Punggung tegak, bahu rileks. Oke, lanjut.','Kerja rapi hari ini, besok kita yang berterima kasih.','Yang susah dibagi, yang lucu juga dibagi.','{n}, kamu lebih jago dari yang kamu kira.','File sudah disimpan? Bagus. Sekarang napas dulu.','Progres kecil tetap progres.','Jangan lupa bilang makasih ke yang sudah bantu.','Kalau capek, rehat. Bukan berhenti.','Kabari lebih awal itu separuh dari beres.','Gas tipis-tipis, yang penting sampai.','Ide bagus sering muncul dari ngobrol santai. Yuk, diskusi.','Beda pendapat boleh, yang penting tujuannya sama.','Kita satu tim. Bebannya juga dibagi, dong.'],
   pagi:['Pagi, {n}! Kopi dulu atau langsung gas?','Hari masih panjang, pilih satu yang paling penting dulu.','Pagi-pagi sudah buka dashboard. Keren, {n}.','Mulai dari yang gampang, biar mesinnya panas.'],
   siang:['Sudah makan, {n}? Perut kosong susah diajak mikir.','Ngantuk habis makan itu wajar. Jalan sebentar, terus lanjut.','Setengah hari sudah lewat, dan kita masih oke.','Siang begini enaknya beresin yang ringan dulu.'],
   sore:['Dikit lagi, {n}. Tutup hari ini dengan satu centang.','Sore! Rapikan catatan, biar besok tinggal lanjut.','Yang belum kelar, besok kita sikat lagi.','Makasih buat kerja kerasnya hari ini, tim.'],
@@ -1654,13 +1714,36 @@ const SEMANGAT={
   jumat:['Jumat! Beresin yang bisa, sisanya jangan dibawa pulang.','Sedikit lagi akhir pekan. Kuat, {n}!','Jumat enaknya ditutup dengan papan tugas yang rapi.'],
   libur:['Lho, akhir pekan kok buka dashboard, {n}?','Libur itu bagian dari kerja bagus juga.','Tugasnya nggak ke mana-mana. Istirahat dulu.','Akhir pekan enaknya buat isi tenaga.','Kalau cuma mau ngintip, boleh. Habis itu rebahan lagi.','Keluarga, teman, atau kasur. Pilih salah satu.','Senin masih jauh. Santai dulu, {n}.','Semoga liburnya seru. Kerjaan aman di sini.']
 };
+/* stiker di banner: berganti tiap jam */
+const STIKER={
+  kerja:['Tetap semangat ya untuk hari ini!!','Gas bareng, kelar bareng!!','Satu-satu, pasti beres!!','Hari ini kita bisa!!','Kompak terus, ya!!','Jangan lupa senyum dulu!!'],
+  malam:['Makasih buat hari ini!!','Jangan lupa istirahat, ya!!','Besok kita lanjut lagi!!'],
+  libur:['Selamat menikmati akhir pekan!!','Isi tenaga dulu, ya!!','Santai dulu, guys!!']
+};
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const waktuKini=()=>{const j=new Date().getHours();return j<4||j>=18?'malam':j<11?'pagi':j<15?'siang':'sore'};
+/* banner selalu bicara untuk seluruh tim, tidak ikut saringan anggota */
+function sapa(){
+  if(!S)return;const h=kini(),d=D(h),w=waktuKini(),st=STIKER[libur(h)?'libur':w==='malam'?'malam':'kerja'],jam=a=>a.mulai?' jam '+E(a.mulai.replace(':','.')):'';
+  const ag=S.agenda.filter(a=>a.tanggal===h).sort((a,b)=>a.mulai.localeCompare(b.mulai)),bk=terbuka(),lewat=bk.filter(t=>t.deadline&&t.deadline<h).length,tempo=bk.filter(t=>t.deadline===h).length;
+  const daftar=ag.slice(0,2).map(a=>'<b>'+E(a.judul)+'</b>'+jam(a)),sisa=ag.length-daftar.length;
+  const satu=!ag.length?'Hari ini belum ada agenda.':'Agenda kita hari ini ada '+ag.length+': '+(sisa?daftar.join(', ')+', dan '+sisa+' lagi':daftar.join(' dan '))+'.';
+  const dua=lewat?'Ada <b>'+lewat+' kerjaan yang lewat deadline</b>, '+(libur(h)?'Senin kita kejar bareng-bareng.':'yuk dikejar bareng-bareng.'):tempo?'Ada <b>'+tempo+' kerjaan yang jatuh tempo hari ini</b>, yuk diberesin.':bk.length?'Nggak ada yang lewat deadline. <b>Mantap, pertahankan!</b>':'Papan tugas lagi kosong.';
+  const t=satu+' '+dua;if($('kabarHari').dataset.t!==t){$('kabarHari').dataset.t=t;isi('kabarHari',t)}
+  $('sapa').dataset.w=w==='malam'?'malam':'siang';tulis('salam','Selamat '+w);tulis('tgl',HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear());
+  /* matahari (04.00-18.00) atau bulan (18.00-04.00) bergeser di busur mengikuti jam */
+  const n=new Date(),m=n.getHours()+n.getMinutes()/60,p=w==='malam'?(m+6)%24/10:(m-4)/14,r=Math.PI*(1-p),gr=$('busur').children;
+  $('langit').style.transform=`translate(${200+113*Math.cos(r)}px,${200-113*Math.sin(r)}px)`;
+  const kiniG=Math.round(p*(gr.length-1));for(let i=0;i<gr.length;i++)gr[i].setAttribute('class',i<kiniG?'on':i===kiniG?'kini':'');
+  tulis('stiker',st[(d.getDate()*7+new Date().getHours())%st.length]);
+}
 let sSisa=[],sJenis='',sTeks=ingat.get('semangat')||'',sTimer,sTahan=false;
 function kalimat(){
-  const d=new Date(),j=d.getHours(),h=d.getDay(),waktu=j<4||j>=18?'malam':j<11?'pagi':j<15?'siang':'sore',jenis=[0,6].includes(h)?['libur']:['umum',waktu,...(h===1?['senin']:h===5?['jumat']:[])];
+  const h=new Date().getDay(),waktu=waktuKini(),jenis=[0,6].includes(h)?['libur']:['umum',waktu,...(h===1?['senin']:h===5?['jumat']:[])];
   if(jenis.join()!==sJenis||!sSisa.length){sJenis=jenis.join();sSisa=jenis.flatMap(x=>SEMANGAT[x]);for(let i=sSisa.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[sSisa[i],sSisa[k]]=[sSisa[k],sSisa[i]]}if(sSisa[sSisa.length-1]===sTeks)sSisa.unshift(sSisa.pop())}
-  sTeks=sSisa.pop();ingat.set('semangat',sTeks);return sTeks.replaceAll('{n}',S.saya);
+  sTeks=sSisa.pop();ingat.set('semangat',sTeks);return sTeks.replaceAll('{n}',S.saya).replace(/(\w)-(?=\w)/g,'$1-\u2060');
 }
-function gantiSemangat(){clearTimeout(sTimer);if(!S)return;const b=$('semangat'),t=b.firstElementChild,awal=!t.textContent;b.hidden=false;
+function gantiSemangat(){clearTimeout(sTimer);if(!S)return;if(tab==='hari')sapa();const b=$('semangat'),t=b.firstElementChild,awal=!t.textContent;b.hidden=false;
   if(awal)t.textContent=kalimat();else{b.classList.add('ganti');setTimeout(()=>{if(S)t.textContent=kalimat();b.classList.remove('ganti')},300)}
   jadwalSemangat()}
 function jadwalSemangat(){clearTimeout(sTimer);sTimer=setTimeout(()=>sTahan||document.hidden?jadwalSemangat():gantiSemangat(),15000)}
@@ -1785,8 +1868,8 @@ const ga=$('ga'), gb=$('gb'), days=$('days');
 const ringkasHari=()=>{const l=HR.slice(R.a,R.b+1).flatMap(d=>d.l);tulis('oBeres',l.length);tulis('oTepat',pct(persen(l)))};
 PAGE.hari={
   isi(){
-    const h=kini(),k=kelompok(),w=target(fokus);contohKalimat();if($('semangat').hidden)gantiSemangat();
-    tulis('halo',fokus?'Tugas '+fokus:'Hari ini');tulis('tgl',enak(h)+' '+h.slice(0,4)+(libur(h)?', akhir pekan':''));
+    const h=kini(),k=kelompok(),w=target(fokus);contohKalimat();sapa();if($('semangat').hidden)gantiSemangat();
+    tulis('halo',fokus?'Tugas '+fokus:'Ringkasan tim');
     const beres=S.tugas.filter(t=>t.status==='Selesai'&&t.selesai&&milik(t.pic)),bk=buka();
     HR=Array.from({length:N},(_,i)=>{const t=geser(h,i-KINI),l=i<=KINI?beres.filter(x=>tglS(x)===t):bk.filter(x=>x.deadline===t);return{t,l,v:l.length}});
     const m=Math.max(3,...HR.map(d=>d.v))*1.02;tuju('hr',HR.map(d=>d.v/m));tuju('ab',[R.a,R.b]);
@@ -2085,7 +2168,7 @@ app.addEventListener('change',e=>{const t=e.target;
 $('fAs').onsubmit=e=>{e.preventDefault();const s=$('kata').value.trim();if(!s)return;const o=baca(s);if(o.jenis!=='jadwal'&&!o.judul)return toast('Sebutkan juga nama tugas atau agendanya.');tawar(o)};
 $('fMasuk').onsubmit=e=>{e.preventDefault();kode=$('kode').value.trim();ingat.set('kode',kode);$('gMasuk').textContent='';toast('Memeriksa kode…');muat()};
 $('akun').onclick=akun;$('mode').onclick=gantiMode;
-$('bTugas').onclick=()=>formTugas();$('bAgenda').onclick=()=>formAgenda();$('bAnggota').onclick=()=>formAnggota();
+$('bTugas').onclick=$('sTugas').onclick=()=>formTugas();$('bAgenda').onclick=$('sAgenda').onclick=()=>formAgenda();$('bAnggota').onclick=()=>formAnggota();
 $('cari').oninput=papan;$('hCari').oninput=$('hRen').onchange=()=>{hMaks=40;if(H){riwayat();wake()}};$('hLagi').onclick=()=>{hMaks+=40;riwayat()};
 $('mPrev').onclick=()=>{minggu=geser(minggu,-7);gambar()};$('mNext').onclick=()=>{minggu=geser(minggu,7);gambar()};$('mKini').onclick=()=>{minggu=senin(libur(kini())?geser(kini(),2):kini());gambar()};
 $('bSalinH').onclick=()=>{const l=saring().filter(t=>milik(t.pic)&&(!hBulan||bln(t)===hBulan));salin('*History pekerjaan '+(fokus||S.tim)+(hBulan?', '+namaBln(hBulan):'')+'*\n'+l.length+' selesai\n'+l.slice(0,100).map(t=>'- '+enak(t.selesai.slice(0,10))+': '+t.judul+' ('+(t.pic||'tanpa PIC')+')').join('\n')+(l.length>100?'\n(100 terbaru)':''))};
