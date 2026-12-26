@@ -191,9 +191,15 @@ const BOB={Tinggi:0,Sedang:1,Rendah:2}, urut=(a,b)=>(a.deadline||'9').localeComp
 let S=null, kode=ingat.get('kode')||'', tab='hari', minggu=senin(libur(kini())?geser(kini(),2):kini()), fokus='', antri=null, H=null, hBulan='', hMaks=40, sibuk=false, seret=null, tTimer;
 
 /* ---- Sambungan ke server ---- */
-const panggil=(aksi,x={})=>new Promise((ok,no)=>{
-  google.script.run.withSuccessHandler(r=>{r=JSON.parse(r);r.galat?no(Error(r.galat)):ok(r)}).withFailureHandler(()=>no(Error('Tidak tersambung. Cek internet lalu coba lagi.'))).api(kode,aksi,JSON.stringify(x));
-});
+const SERVER='https://script.google.com/macros/s/AKfycbxl4JAJZx86MQ8ra9j8qmF75390WsFCfJn1C3JSz-CvsuvISCwCeBbW_cDm5DvVFj1I/exec';
+/* credentials:'omit' membuat Edge tidak membawa akun Google apa pun */
+async function panggil(aksi,x={}){
+  let r;
+  try{r=await(await fetch(SERVER,{method:'POST',credentials:'omit',body:JSON.stringify({kode,aksi,isi:JSON.stringify(x)})})).json()}
+  catch(e){throw Error('Tidak tersambung. Cek internet lalu coba lagi.')}
+  if(r.galat)throw Error(r.galat);
+  return r;
+}
 async function kerja(aksi,x,pesan,balik){
   sibuk=true;
   try{S=await panggil(aksi,x);H=null;halus(gambar);if(pesan)toast(pesan,balik);return true}
