@@ -1435,9 +1435,11 @@ body:has(.fl[data-theme="dark"]) { background: #08090B; }
   .fl .adegan > svg { width: min(270px, 100%); }
 }
 
-/* Tautan ke Monitoring Pembatalan di banner beranda */
+/* Tautan ke Monitoring Pembatalan dan Tamansari Cendekia di banner beranda */
 .fl .acts a.tautan { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; }
 .fl .acts a.tautan .ic { width: 17px; height: 17px; flex: none; }
+/* Ikon Cendekia di bagian atas hanya di layar lebar, supaya tidak meluber di tablet */
+@media (max-width: 899px) { .fl .right a[data-cendekia] { display: none; } }
 /* ================= asisten robot dan obrolan ================= */
 .fl .robot { display: block; width: 28px; height: 28px; overflow: visible; }
 .fl .robot .kep { fill: currentColor; }
@@ -1720,6 +1722,7 @@ body:has(.fl[data-theme="dark"]) { background: #08080A; }
       </button>
       <button type="button" class="pill" id="botPil" data-bot><span data-ikon></span><span id="botOnline">Asisten</span><b data-lencana hidden></b></button>
       <a class="pill hanya-lebar" data-batal aria-label="Buka Monitoring Pembatalan Konsumen" title="Monitoring Pembatalan Konsumen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4.5 9.5 9 14M5 9.5h9a5 5 0 0 1 0 10h-4"/></svg></a>
+      <a class="pill hanya-lebar" data-cendekia aria-label="Buka halaman Tamansari Cendekia" title="Tamansari Cendekia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V7l7-3v16.5M11 9.5h9v11M2.5 20.5h19M7.5 9.5v0M7.5 13v0M7.5 16.5v0M15.5 13v0M15.5 16.5v0"/></svg></a>
       <a class="pill hanya-lebar" id="folder" target="_blank" rel="noopener" aria-label="Buka folder tim" title="Buka folder tim" hidden>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" /></svg>
       </a>
@@ -1749,6 +1752,7 @@ body:has(.fl[data-theme="dark"]) { background: #08080A; }
           <button type="button" class="act" id="sTugas">Tugas baru</button>
           <button type="button" class="act halus" id="sAgenda">Tambah agenda</button>
           <a class="act halus tautan" data-batal><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4.5 9.5 9 14M5 9.5h9a5 5 0 0 1 0 10h-4"/></svg>Monitoring Pembatalan</a>
+          <a class="act halus tautan" data-cendekia><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V7l7-3v16.5M11 9.5h9v11M2.5 20.5h19M7.5 9.5v0M7.5 13v0M7.5 16.5v0M15.5 13v0M15.5 16.5v0"/></svg>Tamansari Cendekia</a>
         </div>
       </div>
       <div class="adegan">
@@ -2473,6 +2477,9 @@ $('fAs').onsubmit=e=>{e.preventDefault();const s=$('kata').value.trim();if(!s)re
 /* Dashboard Monitoring Pembatalan Konsumen ada di halaman sendiri. Kode aksesnya sama. */
 const BATAL=location.hostname==='localhost'?(DEMO?'/pembatalan-demo':'/pembatalan'):'https://spawikarealty-ops.github.io/dashboard/pembatalan.html';
 document.querySelectorAll('[data-batal]').forEach(a=>{a.href=BATAL;a.target='_blank';a.rel='noopener'});
+/* Landing page Tamansari Cendekia (folder cendekia/). Halaman umum, tanpa kode akses. */
+const CENDEKIA=location.hostname==='localhost'?'http://localhost:4180/':'https://spawikarealty-ops.github.io/dashboard/cendekia/';
+document.querySelectorAll('[data-cendekia]').forEach(a=>{a.href=CENDEKIA;a.target='_blank';a.rel='noopener'});
 $('fMasuk').onsubmit=e=>{e.preventDefault();kode=$('kode').value.trim();ingat.set('kode',kode);$('gMasuk').textContent='';toast('Memeriksa kode…');muat()};
 $('akun').onclick=akun;$('mode').onclick=gantiMode;
 $('bTugas').onclick=$('sTugas').onclick=()=>formTugas();$('bAgenda').onclick=$('sAgenda').onclick=()=>formAgenda();$('bAnggota').onclick=()=>formAnggota();
@@ -2628,6 +2635,7 @@ function jawab(s){
   if(/^(agenda|rapat).*minggu ini/.test(x)||tanya&&/minggu ini/.test(x)&&/agenda|rapat/.test(x)){const l=agendaUrut().filter(a=>a.tanggal<=geser(senin(kini()),6));return bot(l.length?'Agenda minggu ini:'+potong(l,a=>itemA(a).replace('<small>','<small>'+enak(a.tanggal)+', ')):'Belum ada agenda lagi minggu ini.')}
   if(/^(tugas|kerjaan|pekerjaan)(ku| (saya|aku|gue|gw))?$/.test(x)||tanya&&/\b(tugas|kerjaan|pekerjaan)/.test(x)||org&&new RegExp('^(tugas|kerjaan|pekerjaan) '+org.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$').test(x))return bot(jawabTugas(org||S.saya));
   if(/^((buka|lihat|cek) )?(dashboard |data |monitoring )*(pembatalan|refund)( konsumen)?\??$/.test(x)||tanya&&/\b(pembatalan|refund)\b/.test(x))return bot(`Datanya ada di dashboard sendiri. <a href="${E(BATAL)}" target="_blank" rel="noopener">Buka Monitoring Pembatalan</a>`);
+  if(/^((buka|lihat|cek) )?(halaman |landing page |overview |proyek )*(tamansari )?cendekia\??$/.test(x)||tanya&&/\bcendekia\b/.test(x)&&!/\b(tugas|agenda|rapat|jadwal)/.test(x))return bot(`Lokasi, tipe unit, dan stoknya ada di halaman Tamansari Cendekia. <a href="${E(CENDEKIA)}" target="_blank" rel="noopener">Buka halaman Cendekia</a>`);
   if(/\bfolder\b/.test(x)&&/^https:/.test(S.folder))return bot(`<a href="${E(S.folder)}" target="_blank" rel="noopener">Buka folder tim di Google Drive</a>`);
   if(/\b(bantu|bantuan|help|bisa apa|caranya|cara)\b/.test(x)||tanya)return bot((/bantu|help|bisa apa|cara/.test(x)?'':'Yang itu belum bisa saya jawab. ')+BANTU);
   const o=baca(s.replace(/^\s*(tolong\s+)?(buat(kan)?|tambah(kan)?|catat(kan)?|bikin(kan)?)\s+(tugas\s+)?(baru\s+)?/i,''));if(o.jenis!=='jadwal'&&o.judul.length<4)return bot('Saya belum paham maksudnya. '+BANTU);usul(o)}
